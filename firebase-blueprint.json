@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Stores user profile information and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique user ID from Firebase Auth." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." },
+        "photoURL": { "type": "string", "format": "uri", "description": "The user's profile photo URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the profile was created." },
+        "lastLogin": { "type": "string", "format": "date-time", "description": "The last time the user logged in." },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "theme": { "type": "string", "enum": ["light", "dark", "system"] },
+            "reciterId": { "type": "number" }
+          }
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "progress": {
+      "title": "Reading Progress",
+      "description": "Tracks the user's reading progress for different Surahs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The ID of the user." },
+        "surahNumber": { "type": "number", "description": "The number of the Surah." },
+        "lastVerse": { "type": "number", "description": "The last verse read." },
+        "completed": { "type": "boolean", "description": "Whether the Surah is completed." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the progress was last updated." }
+      },
+      "required": ["userId", "surahNumber"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "users",
+      "description": "User profile documents."
+    },
+    "users/{userId}/progress/{surahNumber}": {
+      "schema": "progress",
+      "description": "User's reading progress per Surah."
+    }
+  }
+}
